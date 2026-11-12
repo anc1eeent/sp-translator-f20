@@ -1,0 +1,12 @@
+# Visual Studio / CMake
+.vs/
+out/
+build/
+CMakeSettings.json
+CMakeUserPresets.json
+
+# результати компіляції
+*.exe
+*.obj
+*.pdb
+*.ilk
