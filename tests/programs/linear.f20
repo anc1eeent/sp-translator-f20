@@ -1,0 +1,16 @@
+#* Лінійний алгоритм *#
+STARTPROGRAM
+VARIABLE INT_4 _a, _b, _x, _y;
+STARTBLOK
+    READ _a;
+    READ _b;
+    WRITE _a ADD _b;
+    WRITE _a SUB _b;
+    WRITE _a MUL _b;
+    WRITE _a DIV _b;
+    WRITE _a MOD _b;
+    _x -> (_a SUB _b) MUL 10 ADD (_a ADD _b) DIV 10;
+    _y -> _x ADD _x MOD 10;
+    WRITE _x;
+    WRITE _y;
+ENDBLOK

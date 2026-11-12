@@ -1,0 +1,7 @@
+#* Тест лексера: лексичні помилки *#
+startprogram Read STARTPROGRAMX
+_ _abcd _aB _a1
+-5 12ab 2147483648
+# * % ^ :=
+_ok ADD 1
+#* незакритий коментар

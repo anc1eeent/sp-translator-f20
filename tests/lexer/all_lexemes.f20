@@ -1,0 +1,11 @@
+#* Тест лексера: усі лексеми мови F20 *#
+STARTPROGRAM VARIABLE INT_4 STARTBLOK ENDBLOK
+READ WRITE IF THEN ELSE WHILE DO
+ADD SUB MUL DIV MOD
+EQ NE LT GT
+! & | -> ( ) ; ,
+_a _ab _abc _a
+0 7 42 2147483647 42
+#* багаторядковий
+   коментар із символами * # -> ADD *#
+_x->_a ADD 1;

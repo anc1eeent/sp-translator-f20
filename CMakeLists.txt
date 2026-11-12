@@ -13,4 +13,7 @@ endif()
 
 add_executable(f20
     src/main.cpp
+    src/token.cpp
+    src/tables.cpp
+    src/lexer.cpp
 )
