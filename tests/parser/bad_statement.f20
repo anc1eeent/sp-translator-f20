@@ -1,0 +1,7 @@
+#* Рядок починається не з оператора *#
+STARTPROGRAM
+VARIABLE INT_4 _a;
+STARTBLOK
+    READ _a;
+    ADD _a 1;
+ENDBLOK

@@ -1,0 +1,7 @@
+#* Пропущено ";" після оператора *#
+STARTPROGRAM
+VARIABLE INT_4 _a;
+STARTBLOK
+    READ _a
+    WRITE _a;
+ENDBLOK

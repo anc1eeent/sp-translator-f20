@@ -1,0 +1,2 @@
+No lexical errors found.
+Syntax error (line 6, col 5): expected a statement (identifier, READ, WRITE, IF, WHILE or STARTBLOK), found 'ADD'

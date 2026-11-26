@@ -1,0 +1,174 @@
+<program>
+|-- STARTPROGRAM
+|-- <declaration>
+|   |-- VARIABLE
+|   |-- INT_4
+|   |-- <variable-list>
+|   |   |-- _a
+|   |   |-- ,
+|   |   |-- _b
+|   |   |-- ,
+|   |   `-- _c
+|   `-- ;
+`-- <block>
+    |-- STARTBLOK
+    |-- <input>
+    |   |-- READ
+    |   `-- _a
+    |-- ;
+    |-- <input>
+    |   |-- READ
+    |   `-- _b
+    |-- ;
+    |-- <input>
+    |   |-- READ
+    |   `-- _c
+    |-- ;
+    |-- <conditional>
+    |   |-- IF
+    |   |-- (
+    |   |-- <relation>
+    |   |   |-- _a
+    |   |   |-- GT
+    |   |   `-- _b
+    |   |-- )
+    |   |-- THEN
+    |   |-- <conditional>
+    |   |   |-- IF
+    |   |   |-- (
+    |   |   |-- <relation>
+    |   |   |   |-- _a
+    |   |   |   |-- GT
+    |   |   |   `-- _c
+    |   |   |-- )
+    |   |   |-- THEN
+    |   |   |-- <output>
+    |   |   |   |-- WRITE
+    |   |   |   `-- _a
+    |   |   |-- ELSE
+    |   |   `-- <output>
+    |   |       |-- WRITE
+    |   |       `-- _c
+    |   |-- ELSE
+    |   `-- <conditional>
+    |       |-- IF
+    |       |-- (
+    |       |-- <relation>
+    |       |   |-- _b
+    |       |   |-- GT
+    |       |   `-- _c
+    |       |-- )
+    |       |-- THEN
+    |       |-- <output>
+    |       |   |-- WRITE
+    |       |   `-- _b
+    |       |-- ELSE
+    |       `-- <output>
+    |           |-- WRITE
+    |           `-- _c
+    |-- ;
+    |-- <conditional>
+    |   |-- IF
+    |   |-- (
+    |   |-- <and-expression>
+    |   |   |-- <group>
+    |   |   |   |-- (
+    |   |   |   |-- <relation>
+    |   |   |   |   |-- _a
+    |   |   |   |   |-- EQ
+    |   |   |   |   `-- _b
+    |   |   |   `-- )
+    |   |   |-- &
+    |   |   |-- <group>
+    |   |   |   |-- (
+    |   |   |   |-- <relation>
+    |   |   |   |   |-- _a
+    |   |   |   |   |-- EQ
+    |   |   |   |   `-- _c
+    |   |   |   `-- )
+    |   |   |-- &
+    |   |   `-- <group>
+    |   |       |-- (
+    |   |       |-- <relation>
+    |   |       |   |-- _b
+    |   |       |   |-- EQ
+    |   |       |   `-- _c
+    |   |       `-- )
+    |   |-- )
+    |   |-- THEN
+    |   |-- <output>
+    |   |   |-- WRITE
+    |   |   `-- 1
+    |   |-- ELSE
+    |   `-- <output>
+    |       |-- WRITE
+    |       `-- 0
+    |-- ;
+    |-- <conditional>
+    |   |-- IF
+    |   |-- (
+    |   |-- <logical-expression>
+    |   |   |-- <group>
+    |   |   |   |-- (
+    |   |   |   |-- <relation>
+    |   |   |   |   |-- _a
+    |   |   |   |   |-- LT
+    |   |   |   |   `-- 0
+    |   |   |   `-- )
+    |   |   |-- |
+    |   |   |-- <group>
+    |   |   |   |-- (
+    |   |   |   |-- <relation>
+    |   |   |   |   |-- _b
+    |   |   |   |   |-- LT
+    |   |   |   |   `-- 0
+    |   |   |   `-- )
+    |   |   |-- |
+    |   |   `-- <group>
+    |   |       |-- (
+    |   |       |-- <relation>
+    |   |       |   |-- _c
+    |   |       |   |-- LT
+    |   |       |   `-- 0
+    |   |       `-- )
+    |   |-- )
+    |   |-- THEN
+    |   |-- <output>
+    |   |   |-- WRITE
+    |   |   `-- <arithmetic-expression>
+    |   |       |-- 0
+    |   |       |-- SUB
+    |   |       `-- 1
+    |   |-- ELSE
+    |   `-- <output>
+    |       |-- WRITE
+    |       `-- 0
+    |-- ;
+    |-- <conditional>
+    |   |-- IF
+    |   |-- (
+    |   |-- <not>
+    |   |   |-- !
+    |   |   |-- (
+    |   |   |-- <relation>
+    |   |   |   |-- _a
+    |   |   |   |-- LT
+    |   |   |   `-- <factor>
+    |   |   |       |-- (
+    |   |   |       |-- <arithmetic-expression>
+    |   |   |       |   |-- _b
+    |   |   |       |   |-- ADD
+    |   |   |       |   `-- _c
+    |   |   |       `-- )
+    |   |   `-- )
+    |   |-- )
+    |   |-- THEN
+    |   |-- <output>
+    |   |   |-- WRITE
+    |   |   `-- 10
+    |   |-- ELSE
+    |   `-- <output>
+    |       |-- WRITE
+    |       `-- 0
+    |-- ;
+    `-- ENDBLOK

@@ -1,0 +1,23 @@
+#* Алгоритм з розгалуженням *#
+STARTPROGRAM
+VARIABLE INT_4 _a, _b, _c;
+STARTBLOK
+    READ _a;
+    READ _b;
+    READ _c;
+
+    #* найбільше з трьох чисел: вкладений умовний оператор *#
+    IF (_a GT _b) THEN
+        IF (_a GT _c) THEN WRITE _a ELSE WRITE _c
+    ELSE
+        IF (_b GT _c) THEN WRITE _b ELSE WRITE _c;
+
+    #* 1, якщо всі числа однакові, інакше 0 *#
+    IF ((_a EQ _b) & (_a EQ _c) & (_b EQ _c)) THEN WRITE 1 ELSE WRITE 0;
+
+    #* -1, якщо хоча б одне число від'ємне, інакше 0 *#
+    IF ((_a LT 0) | (_b LT 0) | (_c LT 0)) THEN WRITE 0 SUB 1 ELSE WRITE 0;
+
+    #* 10, якщо A більше за суму B і C, інакше 0 *#
+    IF (!(_a LT (_b ADD _c))) THEN WRITE 10 ELSE WRITE 0;
+ENDBLOK

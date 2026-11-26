@@ -1,0 +1,7 @@
+#* Пропущено операнд після ADD *#
+STARTPROGRAM
+VARIABLE INT_4 _a, _x;
+STARTBLOK
+    READ _a;
+    _x -> _a ADD;
+ENDBLOK

@@ -99,5 +99,8 @@ A token code is the ordinal of the `TokenType` enumerator (see `src/token.h`).
 
 1. Identifier length "Low4": taken as "up to 4 characters including `_`".
 2. Negative numbers: taken as "unsigned only, write `0 SUB 1`".
-3. Direction of `->` (lab 5): `_x -> expression` or `expression -> _x`.
-4. Position of the type in declarations (lab 5): `VARIABLE INT_4 _a, _b;`.
+3. Direction of `->`: taken as `_x -> expression` (the variable is on the left).
+4. Declarations: `VARIABLE INT_4 _a, _b;` (the type follows `VARIABLE`).
+5. The condition of `IF` and `WHILE` is always in parentheses; `WRITE` prints any arithmetic expression.
+
+The full grammar is in `grammar.md`.

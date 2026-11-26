@@ -1,0 +1,8 @@
+#* Незакрита дужка у виразі *#
+STARTPROGRAM
+VARIABLE INT_4 _a, _x;
+STARTBLOK
+    READ _a;
+    _x -> (_a ADD 1 MUL 2;
+    WRITE _x;
+ENDBLOK

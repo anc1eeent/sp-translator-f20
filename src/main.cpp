@@ -4,6 +4,7 @@
  * Module:  main.cpp - entry point, command-line handling, output files
  * Author:  Ivan Fedorchuk, group KI-301
  * Created: 2026-11-12
+ * Updated: 2026-11-26 - syntax analysis (lab 5)
  */
 #include <cstdio>
 #include <filesystem>
@@ -12,6 +13,7 @@
 #include <sstream>
 #include <string>
 #include "lexer.h"
+#include "parser.h"
 #include "tables.h"
 #include "token.h"
 
@@ -85,7 +87,7 @@ static std::string formatTokenTable(const LexResult& result)
 }
 
 // Formats the list of lexical errors
-static std::string formatErrors(const LexResult& result)
+static std::string formatLexErrors(const LexResult& result)
 {
     std::ostringstream out;
     if (result.errors.empty())
@@ -115,6 +117,26 @@ static bool writeFile(const fs::path& path, const std::string& text)
     return static_cast<bool>(out);
 }
 
+// Formats the result of the syntax analysis
+static std::string formatSyntaxResult(const ParseResult& result)
+{
+    std::ostringstream out;
+    if (result.success)
+        out << "No syntax errors found. The program is syntax correct.\n";
+    else
+        out << "Syntax error (line " << result.error.line << ", col " << result.error.column
+            << "): " << result.error.message << "\n";
+    return out.str();
+}
+
+static void printUsage()
+{
+    std::cout << "Usage: f20 <file.f20> [--lex-only] [--tree]\n"
+              << "       f20 --keywords\n"
+              << "  --lex-only  lexical analysis only: print the token table\n"
+              << "  --tree      print the parse tree on the screen\n";
+}
+
 int main(int argc, char* argv[])
 {
     if (!keywordTableIsSorted())
@@ -123,21 +145,38 @@ int main(int argc, char* argv[])
         return 2;
     }
 
-    if (argc < 2)
+    // ---- command line ----
+    std::string inputName;
+    bool lexOnly = false;
+    bool printTree = false;
+    for (int i = 1; i < argc; i++)
     {
-        std::cout << "Usage: f20 <file.f20> [--lex-only]\n"
-                  << "       f20 --keywords\n";
+        std::string arg = argv[i];
+        if (arg == "--keywords")
+        {
+            printKeywordTable();
+            return 0;
+        }
+        else if (arg == "--lex-only")
+            lexOnly = true;
+        else if (arg == "--tree")
+            printTree = true;
+        else if (!arg.empty() && arg[0] == '-')
+        {
+            std::cout << "Unknown option: " << arg << "\n";
+            printUsage();
+            return 1;
+        }
+        else
+            inputName = arg;
+    }
+    if (inputName.empty())
+    {
+        printUsage();
         return 1;
     }
 
-    std::string arg = argv[1];
-    if (arg == "--keywords")
-    {
-        printKeywordTable();
-        return 0;
-    }
-
-    fs::path inputPath = arg;
+    fs::path inputPath = inputName;
     std::string source;
     if (!readFile(inputPath, source))
     {
@@ -145,28 +184,81 @@ int main(int argc, char* argv[])
         return 1;
     }
 
-    // Lexical analysis
-    LexResult result = tokenize(source);
-
-    std::string tokenText = formatTokenTable(result);
-    std::string errorText = formatErrors(result);
-
     fs::path tokenPath = inputPath;
     tokenPath.replace_extension(".token");
     fs::path errorPath = inputPath;
     errorPath.replace_extension(".err");
+    fs::path treePath = inputPath;
+    treePath.replace_extension(".tree");
 
-    if (!writeFile(tokenPath, tokenText) || !writeFile(errorPath, errorText))
+    // ---- lexical analysis (lab 4) ----
+    LexResult lex = tokenize(source);
+    std::string tokenText = formatTokenTable(lex);
+    std::string errorText = formatLexErrors(lex);
+
+    if (!writeFile(tokenPath, tokenText))
     {
-        std::cout << "Error: cannot write output files\n";
+        std::cout << "Error: cannot write " << tokenPath.string() << "\n";
         return 1;
     }
 
-    std::cout << tokenText << "\n" << errorText << "\n";
-    std::cout << "Lexical analysis completed: " << (result.tokens.size() - 1)
-              << " tokens, " << result.errors.size() << " errors.\n"
+    if (lexOnly)
+    {
+        if (!writeFile(errorPath, errorText))
+        {
+            std::cout << "Error: cannot write " << errorPath.string() << "\n";
+            return 1;
+        }
+        std::cout << tokenText << "\n" << errorText << "\n";
+        std::cout << "Lexical analysis completed: " << (lex.tokens.size() - 1)
+                  << " tokens, " << lex.errors.size() << " errors.\n"
+                  << "Token table: " << tokenPath.string() << "\n"
+                  << "Errors:      " << errorPath.string() << "\n";
+        return lex.errors.empty() ? 0 : 1;
+    }
+
+    std::cout << "Lexical analysis: " << (lex.tokens.size() - 1) << " tokens, "
+              << lex.errors.size() << " errors.\n";
+
+    // ---- syntax analysis (lab 5) ----
+    std::error_code ignored;
+    fs::remove(treePath, ignored);           // do not leave a tree from an older run
+
+    bool success = false;
+    if (!lex.errors.empty())
+    {
+        errorText += "Syntax analysis was not performed because of lexical errors.\n";
+    }
+    else
+    {
+        ParseResult syntax = parse(lex.tokens);
+        errorText += formatSyntaxResult(syntax);
+        success = syntax.success;
+
+        if (syntax.success)
+        {
+            std::string treeText = formatParseTree(syntax.tree);
+            if (!writeFile(treePath, treeText))
+            {
+                std::cout << "Error: cannot write " << treePath.string() << "\n";
+                return 1;
+            }
+            if (printTree)
+                std::cout << "\n" << treeText << "\n";
+        }
+    }
+
+    if (!writeFile(errorPath, errorText))
+    {
+        std::cout << "Error: cannot write " << errorPath.string() << "\n";
+        return 1;
+    }
+
+    std::cout << errorText
               << "Token table: " << tokenPath.string() << "\n"
               << "Errors:      " << errorPath.string() << "\n";
+    if (success)
+        std::cout << "Parse tree:  " << treePath.string() << "\n";
 
-    return result.errors.empty() ? 0 : 1;
+    return success ? 0 : 1;
 }

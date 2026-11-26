@@ -1,0 +1,2 @@
+No lexical errors found.
+Syntax error (line 3, col 10): expected 'INT_4' or ';', found '_a'

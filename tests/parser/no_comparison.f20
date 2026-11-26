@@ -1,0 +1,7 @@
+#* Умова без операції порівняння *#
+STARTPROGRAM
+VARIABLE INT_4 _a;
+STARTBLOK
+    READ _a;
+    WHILE (_a ADD 1) DO _a -> _a SUB 1;
+ENDBLOK

@@ -1,0 +1,149 @@
+<program>
+|-- STARTPROGRAM
+|-- <declaration>
+|   |-- VARIABLE
+|   |-- INT_4
+|   |-- <variable-list>
+|   |   |-- _a
+|   |   |-- ,
+|   |   |-- _b
+|   |   |-- ,
+|   |   |-- _i
+|   |   |-- ,
+|   |   |-- _j
+|   |   |-- ,
+|   |   `-- _x
+|   `-- ;
+`-- <block>
+    |-- STARTBLOK
+    |-- <input>
+    |   |-- READ
+    |   `-- _a
+    |-- ;
+    |-- <input>
+    |   |-- READ
+    |   `-- _b
+    |-- ;
+    |-- <assignment>
+    |   |-- _i
+    |   |-- ->
+    |   `-- _a
+    |-- ;
+    |-- <loop>
+    |   |-- WHILE
+    |   |-- (
+    |   |-- <logical-expression>
+    |   |   |-- <group>
+    |   |   |   |-- (
+    |   |   |   |-- <relation>
+    |   |   |   |   |-- _i
+    |   |   |   |   |-- LT
+    |   |   |   |   `-- _b
+    |   |   |   `-- )
+    |   |   |-- |
+    |   |   `-- <group>
+    |   |       |-- (
+    |   |       |-- <relation>
+    |   |       |   |-- _i
+    |   |       |   |-- EQ
+    |   |       |   `-- _b
+    |   |       `-- )
+    |   |-- )
+    |   |-- DO
+    |   `-- <block>
+    |       |-- STARTBLOK
+    |       |-- <output>
+    |       |   |-- WRITE
+    |       |   `-- <term>
+    |       |       |-- _i
+    |       |       |-- MUL
+    |       |       `-- _i
+    |       |-- ;
+    |       |-- <assignment>
+    |       |   |-- _i
+    |       |   |-- ->
+    |       |   `-- <arithmetic-expression>
+    |       |       |-- _i
+    |       |       |-- ADD
+    |       |       `-- 1
+    |       |-- ;
+    |       `-- ENDBLOK
+    |-- ;
+    |-- <assignment>
+    |   |-- _x
+    |   |-- ->
+    |   `-- 0
+    |-- ;
+    |-- <assignment>
+    |   |-- _i
+    |   |-- ->
+    |   `-- 1
+    |-- ;
+    |-- <loop>
+    |   |-- WHILE
+    |   |-- (
+    |   |-- <not>
+    |   |   |-- !
+    |   |   |-- (
+    |   |   |-- <relation>
+    |   |   |   |-- _i
+    |   |   |   |-- GT
+    |   |   |   `-- _a
+    |   |   `-- )
+    |   |-- )
+    |   |-- DO
+    |   `-- <block>
+    |       |-- STARTBLOK
+    |       |-- <assignment>
+    |       |   |-- _j
+    |       |   |-- ->
+    |       |   `-- 1
+    |       |-- ;
+    |       |-- <loop>
+    |       |   |-- WHILE
+    |       |   |-- (
+    |       |   |-- <not>
+    |       |   |   |-- !
+    |       |   |   |-- (
+    |       |   |   |-- <relation>
+    |       |   |   |   |-- _j
+    |       |   |   |   |-- GT
+    |       |   |   |   `-- _b
+    |       |   |   `-- )
+    |       |   |-- )
+    |       |   |-- DO
+    |       |   `-- <block>
+    |       |       |-- STARTBLOK
+    |       |       |-- <assignment>
+    |       |       |   |-- _x
+    |       |       |   |-- ->
+    |       |       |   `-- <arithmetic-expression>
+    |       |       |       |-- _x
+    |       |       |       |-- ADD
+    |       |       |       `-- 1
+    |       |       |-- ;
+    |       |       |-- <assignment>
+    |       |       |   |-- _j
+    |       |       |   |-- ->
+    |       |       |   `-- <arithmetic-expression>
+    |       |       |       |-- _j
+    |       |       |       |-- ADD
+    |       |       |       `-- 1
+    |       |       |-- ;
+    |       |       `-- ENDBLOK
+    |       |-- ;
+    |       |-- <assignment>
+    |       |   |-- _i
+    |       |   |-- ->
+    |       |   `-- <arithmetic-expression>
+    |       |       |-- _i
+    |       |       |-- ADD
+    |       |       `-- 1
+    |       |-- ;
+    |       `-- ENDBLOK
+    |-- ;
+    |-- <output>
+    |   |-- WRITE
+    |   `-- _x
+    |-- ;
+    `-- ENDBLOK

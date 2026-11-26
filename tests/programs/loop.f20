@@ -1,0 +1,31 @@
+#* Циклічний алгоритм *#
+STARTPROGRAM
+VARIABLE INT_4 _a, _b, _i, _j, _x;
+STARTBLOK
+    READ _a;
+    READ _b;
+
+    #* квадрати чисел від A до B включно: простий цикл *#
+    _i -> _a;
+    WHILE ((_i LT _b) | (_i EQ _b)) DO
+    STARTBLOK
+        WRITE _i MUL _i;
+        _i -> _i ADD 1;
+    ENDBLOK;
+
+    #* X = A * B: вкладений цикл *#
+    _x -> 0;
+    _i -> 1;
+    WHILE (!(_i GT _a)) DO
+    STARTBLOK
+        _j -> 1;
+        WHILE (!(_j GT _b)) DO
+        STARTBLOK
+            _x -> _x ADD 1;
+            _j -> _j ADD 1;
+        ENDBLOK;
+        _i -> _i ADD 1;
+    ENDBLOK;
+
+    WRITE _x;
+ENDBLOK

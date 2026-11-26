@@ -16,4 +16,5 @@ add_executable(f20
     src/token.cpp
     src/tables.cpp
     src/lexer.cpp
+    src/parser.cpp
 )

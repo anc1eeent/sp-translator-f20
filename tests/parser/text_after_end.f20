@@ -1,0 +1,7 @@
+#* Оператор після кінця програми *#
+STARTPROGRAM
+VARIABLE INT_4 _a;
+STARTBLOK
+    READ _a;
+ENDBLOK
+WRITE _a;

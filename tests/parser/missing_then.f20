@@ -1,0 +1,7 @@
+#* Пропущено THEN в умовному операторі *#
+STARTPROGRAM
+VARIABLE INT_4 _a;
+STARTBLOK
+    READ _a;
+    IF (_a GT 0) WRITE _a;
+ENDBLOK

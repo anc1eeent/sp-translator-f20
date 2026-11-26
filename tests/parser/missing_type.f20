@@ -1,0 +1,6 @@
+#* У розділі змінних немає типу INT_4 *#
+STARTPROGRAM
+VARIABLE _a, _b;
+STARTBLOK
+    READ _a;
+ENDBLOK

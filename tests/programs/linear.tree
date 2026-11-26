@@ -1,0 +1,105 @@
+<program>
+|-- STARTPROGRAM
+|-- <declaration>
+|   |-- VARIABLE
+|   |-- INT_4
+|   |-- <variable-list>
+|   |   |-- _a
+|   |   |-- ,
+|   |   |-- _b
+|   |   |-- ,
+|   |   |-- _x
+|   |   |-- ,
+|   |   `-- _y
+|   `-- ;
+`-- <block>
+    |-- STARTBLOK
+    |-- <input>
+    |   |-- READ
+    |   `-- _a
+    |-- ;
+    |-- <input>
+    |   |-- READ
+    |   `-- _b
+    |-- ;
+    |-- <output>
+    |   |-- WRITE
+    |   `-- <arithmetic-expression>
+    |       |-- _a
+    |       |-- ADD
+    |       `-- _b
+    |-- ;
+    |-- <output>
+    |   |-- WRITE
+    |   `-- <arithmetic-expression>
+    |       |-- _a
+    |       |-- SUB
+    |       `-- _b
+    |-- ;
+    |-- <output>
+    |   |-- WRITE
+    |   `-- <term>
+    |       |-- _a
+    |       |-- MUL
+    |       `-- _b
+    |-- ;
+    |-- <output>
+    |   |-- WRITE
+    |   `-- <term>
+    |       |-- _a
+    |       |-- DIV
+    |       `-- _b
+    |-- ;
+    |-- <output>
+    |   |-- WRITE
+    |   `-- <term>
+    |       |-- _a
+    |       |-- MOD
+    |       `-- _b
+    |-- ;
+    |-- <assignment>
+    |   |-- _x
+    |   |-- ->
+    |   `-- <arithmetic-expression>
+    |       |-- <term>
+    |       |   |-- <factor>
+    |       |   |   |-- (
+    |       |   |   |-- <arithmetic-expression>
+    |       |   |   |   |-- _a
+    |       |   |   |   |-- SUB
+    |       |   |   |   `-- _b
+    |       |   |   `-- )
+    |       |   |-- MUL
+    |       |   `-- 10
+    |       |-- ADD
+    |       `-- <term>
+    |           |-- <factor>
+    |           |   |-- (
+    |           |   |-- <arithmetic-expression>
+    |           |   |   |-- _a
+    |           |   |   |-- ADD
+    |           |   |   `-- _b
+    |           |   `-- )
+    |           |-- DIV
+    |           `-- 10
+    |-- ;
+    |-- <assignment>
+    |   |-- _y
+    |   |-- ->
+    |   `-- <arithmetic-expression>
+    |       |-- _x
+    |       |-- ADD
+    |       `-- <term>
+    |           |-- _x
+    |           |-- MOD
+    |           `-- 10
+    |-- ;
+    |-- <output>
+    |   |-- WRITE
+    |   `-- _x
+    |-- ;
+    |-- <output>
+    |   |-- WRITE
+    |   `-- _y
+    |-- ;
+    `-- ENDBLOK
